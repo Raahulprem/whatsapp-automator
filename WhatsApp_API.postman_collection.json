@@ -1,0 +1,525 @@
+{
+    "info": {
+        "_postman_id": "whatsapp-automation-api",
+        "name": "WhatsApp Automation API",
+        "description": "Complete Postman collection for WhatsApp Automation API testing",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "_exporter_id": "whatsapp-automator"
+    },
+    "item": [
+        {
+            "name": "Health & Status",
+            "item": [
+                {
+                    "name": "Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/health",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "health"
+                            ]
+                        },
+                        "description": "Basic health check endpoint - no authentication required"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "API Status",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/status",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "status"
+                            ]
+                        },
+                        "description": "Get WhatsApp automation status including login state and queue info"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Root Info",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                ""
+                            ]
+                        },
+                        "description": "Get basic API information"
+                    },
+                    "response": []
+                }
+            ],
+            "description": "Basic health and status endpoints"
+        },
+        {
+            "name": "Send Messages",
+            "item": [
+                {
+                    "name": "Send Message Immediately",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phone_number\": \"{{test_phone_number}}\",\n    \"message\": \"Hello from Postman! 🚀 Sent at {{$timestamp}}\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/send-immediate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "send-immediate"
+                            ]
+                        },
+                        "description": "Send message immediately (synchronous) - waits for completion"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Send Message Async",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phone_number\": \"{{test_phone_number}}\",\n    \"message\": \"Async message from Postman! 📱 Queued at {{$timestamp}}\",\n    \"priority\": \"high\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/send",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "send"
+                            ]
+                        },
+                        "description": "Send message asynchronously (queued) - returns immediately with message ID"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Send Emoji Message",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phone_number\": \"{{test_phone_number}}\",\n    \"message\": \"🎉 Emojis work great! 🤖\\n\\n✅ Line breaks too!\\n📱 WhatsApp API is awesome! 🚀\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/send-immediate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "send-immediate"
+                            ]
+                        },
+                        "description": "Test message with emojis and line breaks"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Send Long Message",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phone_number\": \"{{test_phone_number}}\",\n    \"message\": \"🤖 WhatsApp API Test - Long Message\\n\\n📱 This is a longer message to test the API capabilities.\\n\\n✅ Features tested:\\n• API authentication\\n• Message sending\\n• Emoji support\\n• Line breaks\\n• Long text handling\\n\\n🚀 Sent via Postman at {{$timestamp}}\\n\\n💬 The WhatsApp Automation API is working perfectly!\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/send-immediate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "send-immediate"
+                            ]
+                        },
+                        "description": "Test longer message with formatting"
+                    },
+                    "response": []
+                }
+            ],
+            "description": "Message sending endpoints with various test cases"
+        },
+        {
+            "name": "Queue Management",
+            "item": [
+                {
+                    "name": "Get Queue",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/queue",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "queue"
+                            ]
+                        },
+                        "description": "Get all messages in the queue"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Message Status",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/message/{{message_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "message",
+                                "{{message_id}}"
+                            ]
+                        },
+                        "description": "Get status of a specific message by ID"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Cancel Message",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/queue/{{message_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "queue",
+                                "{{message_id}}"
+                            ]
+                        },
+                        "description": "Cancel a queued message"
+                    },
+                    "response": []
+                }
+            ],
+            "description": "Queue and message status management"
+        },
+        {
+            "name": "Session Management",
+            "item": [
+                {
+                    "name": "Reset Session",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/reset-session",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "reset-session"
+                            ]
+                        },
+                        "description": "Reset WhatsApp session (force re-login)"
+                    },
+                    "response": []
+                }
+            ],
+            "description": "WhatsApp session management"
+        },
+        {
+            "name": "Bulk Operations",
+            "item": [
+                {
+                    "name": "Bulk Send - Multiple Messages",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phone_number\": \"{{test_phone_number}}\",\n    \"message\": \"Bulk message 1/3 - Testing bulk operations 📦\",\n    \"priority\": \"high\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/send",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "send"
+                            ]
+                        },
+                        "description": "First message in bulk sequence"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Bulk Send - Message 2",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phone_number\": \"{{test_phone_number}}\",\n    \"message\": \"Bulk message 2/3 - Queue processing test 🔄\",\n    \"priority\": \"normal\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/send",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "send"
+                            ]
+                        },
+                        "description": "Second message in bulk sequence"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Bulk Send - Message 3",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{api_key}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phone_number\": \"{{test_phone_number}}\",\n    \"message\": \"Bulk message 3/3 - Bulk test complete! ✅\",\n    \"priority\": \"low\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/send",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "send"
+                            ]
+                        },
+                        "description": "Third message in bulk sequence"
+                    },
+                    "response": []
+                }
+            ],
+            "description": "Bulk message operations for testing queue handling"
+        }
+    ],
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    "// Set timestamp for dynamic messages",
+                    "pm.globals.set('timestamp', new Date().toISOString());"
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    "// Common tests for all requests",
+                    "pm.test('Response status is success', function () {",
+                    "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                    "});",
+                    "",
+                    "pm.test('Response time is acceptable', function () {",
+                    "    pm.expect(pm.response.responseTime).to.be.below(30000);",
+                    "});",
+                    "",
+                    "// Save message_id if present for other requests",
+                    "if (pm.response.json().message_id) {",
+                    "    pm.globals.set('message_id', pm.response.json().message_id);",
+                    "    console.log('Saved message_id:', pm.response.json().message_id);",
+                    "}"
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000",
+            "type": "string",
+            "description": "Base URL for the WhatsApp API"
+        },
+        {
+            "key": "api_key",
+            "value": "demo-api-key-change-this",
+            "type": "string",
+            "description": "API key for authentication"
+        },
+        {
+            "key": "test_phone_number",
+            "value": "+917025650382",
+            "type": "string",
+            "description": "Test phone number (change to your number)"
+        },
+        {
+            "key": "message_id",
+            "value": "",
+            "type": "string",
+            "description": "Message ID from last sent message (auto-populated)"
+        }
+    ]
+}
